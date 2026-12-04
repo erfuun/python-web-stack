@@ -1,0 +1,38 @@
+set shell := ["bash", "-cu"]
+set windows-shell := ["powershell.exe", "-NoLogo", "-Command"]
+
+default:
+    @just --list
+
+# Run development server (swap for Django: uv run uvicorn config.asgi:application --reload)
+dev:
+    uv run uvicorn app.main:app --reload
+
+test *args:
+    uv run pytest {{args}}
+
+lint:
+    uv run ruff check .
+    uv run ruff format --check .
+
+format:
+    uv run ruff check --fix .
+    uv run ruff format .
+
+typecheck:
+    uv run ty check
+
+# Uncomment for Django template checks
+# templates-lint:
+#     uv run djlint templates/ --lint --check
+
+check: lint typecheck test
+
+audit:
+    uv run pip-audit
+
+docs-serve:
+    uv run --group docs mkdocs serve
+
+docs-build:
+    uv run --group docs mkdocs build --strict

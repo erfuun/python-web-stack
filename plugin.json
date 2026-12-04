@@ -1,0 +1,17 @@
+{
+  "name": "python-web-stack",
+  "displayName": "Python Web Stack",
+  "version": "0.1.0",
+  "description": "Opinionated Python web stack (FastAPI, Django + Ninja + Unfold/Unfold-Farsi, Cotton + Labb + Alpine + HTMX, uv, Ruff, ty, djlint), behavior-first pytest TDD, MkDocs Diataxis docs, release-please CI/CD, alerts, and automated lint/feature hooks.",
+  "author": {
+    "name": "Erfan Sadeghinezhad",
+    "url": "https://github.com/erfuun"
+  },
+  "homepage": "https://github.com/erfuun/python-web-stack",
+  "repository": "https://github.com/erfuun/python-web-stack",
+  "suggestedPrompts": [
+    "Scaffold a new Django + Ninja + Unfold Farsi MVP with Cotton, Labb, CI/CD, and MkDocs",
+    "Scaffold a FastAPI service with uv, Ruff, ty, pytest TDD, Docker CD, and release-please",
+    "Implement this feature using behavior-first pytest TDD and update MkDocs docs"
+  ]
+}

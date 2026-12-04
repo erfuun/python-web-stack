@@ -1,0 +1,39 @@
+# Merge into project pyproject.toml
+
+[dependency-groups]
+dev = [
+  "ruff>=0.9",
+  "ty>=0.0.1a1",
+  "pytest>=8.3",
+  "pre-commit>=4.0",
+  "pip-audit>=2.8",
+  # Add for Django projects:
+  # "pytest-django>=4.9",
+  # "model-bakery>=1.20",
+  # "djlint>=1.36",
+]
+docs = [
+  "mkdocs-material>=9.6",
+  "mkdocstrings[python]>=0.29",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "S", "ASYNC", "RUF"]
+ignore = ["S101"] # allow assert in tests/guards when scoped below
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["S101", "S105", "S106"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
+
+[tool.djlint]
+profile = "django"
+ignore = "H006,H030,H031"
+indent = 2
+max_line_length = 120

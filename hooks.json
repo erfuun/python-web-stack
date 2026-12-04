@@ -1,0 +1,25 @@
+{
+  "python-web-post-edit-lint": {
+    "PostToolUse": [
+      {
+        "matcher": "write_file|edit_file|write_to_file|replace_file_content|multi_replace_file_content",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python hooks/post_edit_lint.py",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  },
+  "python-web-feature-gate": {
+    "Stop": [
+      {
+        "type": "command",
+        "command": "python hooks/stop_feature_gate.py",
+        "timeout": 30
+      }
+    ]
+  }
+}
